@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grand Cru — Product Card Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#EFE7D2;
+    --cream-deep:#e5dcc4;
+    --burgundy:#780F1C;
+    --burgundy-deep:#5e0915;
+    --green:#004100;
+    --olive:#8D9C00;
+    --lime:#D5DB48;
+    --blue:#ACDFFF;
+    --red:#F82F22;
+    --ink:#1D1D1B;
+    --muted:#6e5e4a;
+    --line:rgba(120,15,28,0.18);
+    --display:"Anton",Impact,sans-serif;
+    --body:"Inter",-apple-system,sans-serif;
+    --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--cream);color:var(--ink);font-family:var(--body);}
+  body{padding:3rem 2rem 6rem;min-height:100vh;}
+
+  /* TEXTURE BG */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.04;mix-blend-mode:multiply;
+    background-image:radial-gradient(circle at 20% 30%,#1D1D1B 1px,transparent 1px),radial-gradient(circle at 80% 60%,#1D1D1B 1px,transparent 1px),radial-gradient(circle at 40% 80%,#780F1C 1px,transparent 1px);
+    background-size:3px 3px,5px 5px,7px 7px;
+  }
+  main{position:relative;z-index:1;}
+
+  .page-header{max-width:1400px;margin:0 auto 4rem;text-align:center;}
+  .page-header .kicker{font-family:var(--display);font-size:0.75rem;letter-spacing:0.42em;text-transform:uppercase;color:var(--burgundy);margin-bottom:1.25rem;}
+  .page-header h1{font-family:var(--display);font-size:clamp(2rem,4vw,3.5rem);text-transform:uppercase;line-height:1;letter-spacing:-0.005em;margin-bottom:1rem;}
+  .page-header p{color:var(--muted);max-width:680px;margin:0 auto;line-height:1.6;font-size:0.95rem;}
+
+  .section{max-width:1280px;margin:0 auto 6rem;}
+  .section-header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:2.5rem;gap:2rem;}
+  .section-header .left{flex:1;}
+  .section-header .right{flex:1;text-align:right;}
+  .section-tag{font-family:var(--display);font-size:0.62rem;letter-spacing:0.42em;text-transform:uppercase;color:var(--burgundy);margin-bottom:0.6rem;}
+  .section-name{font-family:var(--display);font-size:2.2rem;text-transform:uppercase;letter-spacing:-0.01em;line-height:1;margin-bottom:0.5rem;}
+  .section-desc{font-family:var(--body);font-size:0.88rem;color:var(--muted);line-height:1.55;font-style:italic;max-width:480px;margin-left:auto;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:700px){.grid{grid-template-columns:1fr;}}
+
+  /* ===================== CARD A — EDITORIAL WINE LABEL ===================== */
+  .card-a{background:var(--cream);border:1px solid var(--line);overflow:hidden;transition:all 0.3s ease;display:flex;flex-direction:column;cursor:pointer;}
+  .card-a:hover{transform:translateY(-3px);border-color:var(--burgundy);box-shadow:0 8px 20px rgba(120,15,28,0.08);}
+  .card-a .img-wrap{aspect-ratio:1/1;background:var(--burgundy);overflow:hidden;position:relative;}
+  .card-a .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;mix-blend-mode:normal;}
+  .card-a:hover .img-wrap img{transform:scale(1.04);}
+  .card-a .img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(120,15,28,0.5) 100%);pointer-events:none;}
+  .card-a .vintage{position:absolute;top:0.85rem;left:0.85rem;font-family:var(--display);font-size:0.6rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--cream);background:transparent;border:1px solid rgba(239,231,210,0.5);padding:0.3rem 0.6rem;z-index:5;}
+  .card-a .number{position:absolute;top:0.85rem;right:0.85rem;font-family:var(--display);font-size:0.6rem;letter-spacing:0.32em;color:var(--cream);z-index:5;}
+  .card-a .body{padding:1.25rem 1.1rem 1.25rem;display:flex;flex-direction:column;flex:1;}
+  .card-a .kicker-a{font-family:var(--display);font-size:0.6rem;letter-spacing:0.42em;text-transform:uppercase;color:var(--burgundy);margin-bottom:0.6rem;}
+  .card-a .name-a{font-family:var(--display);font-size:1.45rem;line-height:0.95;letter-spacing:-0.005em;text-transform:uppercase;color:var(--ink);margin-bottom:0.85rem;min-height:1.85rem;}
+  .card-a .specs-a{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 0.85rem;padding:0.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:0.85rem;}
+  .card-a .spec{font-family:var(--body);font-size:0.7rem;color:var(--muted);line-height:1.3;}
+  .card-a .spec strong{display:block;font-family:var(--display);font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--burgundy);margin-bottom:0.15rem;font-weight:400;}
+  .card-a .genetica-a{font-size:0.7rem;color:var(--muted);font-style:italic;margin-bottom:0.85rem;line-height:1.4;flex:1;}
+  .card-a .footer-a{display:flex;justify-content:space-between;align-items:center;margin-top:auto;}
+  .card-a .price-a{font-family:var(--display);font-size:1.5rem;color:var(--burgundy);line-height:1;}
+  .card-a .price-per{font-size:0.65rem;color:var(--muted);font-style:italic;display:block;margin-top:0.15rem;}
+  .card-a .cta-a{font-family:var(--display);font-size:0.65rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--burgundy);border-bottom:1px solid var(--burgundy);padding-bottom:0.15rem;}
+
+  /* ===================== CARD B — SPEC SHEET / DATA-DENSE ===================== */
+  .card-b{background:var(--cream);border:1px solid var(--ink);overflow:hidden;transition:transform 0.3s ease;display:flex;flex-direction:column;cursor:pointer;}
+  .card-b:hover{transform:translateY(-3px);}
+  .card-b .header-strip{display:flex;justify-content:space-between;align-items:center;padding:0.45rem 0.85rem;background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;}
+  .card-b .header-strip .id{color:var(--lime);}
+  .card-b .header-strip .type{background:var(--burgundy);padding:0.15rem 0.4rem;font-weight:600;}
+  .card-b .img-wrap{aspect-ratio:1/1;background:var(--green);overflow:hidden;position:relative;}
+  .card-b .img-wrap img{width:100%;height:100%;object-fit:cover;}
+  .card-b .name-block{padding:0.85rem 0.85rem 0.6rem;background:var(--cream);}
+  .card-b .name-b{font-family:var(--display);font-size:1.4rem;line-height:0.95;text-transform:uppercase;letter-spacing:-0.01em;color:var(--ink);}
+  .card-b .subname{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.08em;color:var(--muted);margin-top:0.25rem;text-transform:uppercase;}
+  .card-b .stats{padding:0.6rem 0.85rem;display:grid;grid-template-columns:1fr;gap:0.35rem;background:var(--cream-deep);}
+  .card-b .stat{display:grid;grid-template-columns:auto 1fr auto;gap:0.55rem;align-items:center;font-family:var(--mono);font-size:0.68rem;}
+  .card-b .stat-icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center;color:var(--burgundy);}
+  .card-b .stat-icon svg{width:100%;height:100%;}
+  .card-b .stat-label{text-transform:uppercase;letter-spacing:0.1em;color:var(--ink);font-weight:500;font-size:0.58rem;}
+  .card-b .pips{display:flex;gap:2.5px;align-items:center;}
+  .card-b .pip{width:7px;height:7px;border-radius:50%;background:rgba(120,15,28,0.2);}
+  .card-b .pip.on{background:var(--burgundy);}
+  .card-b .stat-value{font-family:var(--mono);font-size:0.6rem;color:var(--ink);font-weight:600;}
+  .card-b .footer-b{padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--cream);margin-top:auto;}
+  .card-b .price-b{font-family:var(--display);font-size:1.3rem;line-height:1;}
+  .card-b .cta-b{background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.5rem 0.75rem;font-weight:600;border:none;cursor:pointer;}
+
+  /* ===================== CARD C — DROP / STREETWEAR ===================== */
+  .card-c{background:var(--ink);position:relative;overflow:hidden;transition:transform 0.4s ease;color:var(--cream);height:520px;display:flex;flex-direction:column;cursor:pointer;}
+  .card-c:hover{transform:translateY(-3px);}
+  .card-c .img-wrap{position:absolute;inset:0;overflow:hidden;}
+  .card-c .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
+  .card-c:hover .img-wrap img{transform:scale(1.05);}
+  .card-c .img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,29,27,0.5) 0%,rgba(29,29,27,0) 30%,rgba(29,29,27,0.1) 55%,rgba(29,29,27,0.97) 100%);pointer-events:none;}
+  .card-c .drop-stripe{position:absolute;top:1.1rem;left:0;background:var(--red);color:var(--cream);font-family:var(--display);font-size:0.6rem;letter-spacing:0.32em;text-transform:uppercase;padding:0.35rem 1.4rem 0.35rem 1rem;z-index:5;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);}
+  .card-c .meta-top{position:absolute;top:1.1rem;right:1.1rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem;z-index:5;}
+  .card-c .meta-chip{background:rgba(239,231,210,0.15);backdrop-filter:blur(10px);color:var(--cream);font-family:var(--display);font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;padding:0.3rem 0.55rem;border:1px solid rgba(239,231,210,0.3);}
+  .card-c .content{position:relative;z-index:2;padding:1.5rem 1.25rem 1.25rem;margin-top:auto;}
+  .card-c .number-c{font-family:var(--display);font-size:0.58rem;letter-spacing:0.42em;color:var(--lime);margin-bottom:0.45rem;}
+  .card-c .name-c{font-family:var(--display);font-size:2rem;line-height:0.92;letter-spacing:-0.015em;text-transform:uppercase;color:var(--cream);margin-bottom:0.7rem;}
+  .card-c .stats-row{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem;}
+  .card-c .stat-chip{background:rgba(239,231,210,0.1);border:1px solid rgba(239,231,210,0.25);padding:0.35rem 0.55rem;font-family:var(--mono);font-size:0.55rem;color:var(--cream);letter-spacing:0.04em;}
+  .card-c .stat-chip strong{color:var(--lime);font-weight:600;}
+  .card-c .footer-c{display:flex;justify-content:space-between;align-items:flex-end;padding-top:0.7rem;border-top:1px solid rgba(239,231,210,0.2);}
+  .card-c .price-c{font-family:var(--display);font-size:1.35rem;color:var(--cream);}
+  .card-c .cta-c{font-family:var(--display);font-size:0.65rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--lime);border-bottom:1px solid var(--lime);padding-bottom:0.15rem;}
+
+  /* Picker bar */
+  .picker-bar{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:0.85rem 1.5rem;display:flex;gap:0.75rem;align-items:center;z-index:100;font-family:var(--display);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+  .picker-bar .label{color:rgba(239,231,210,0.6);margin-right:0.5rem;}
+  .picker-bar button{background:transparent;color:var(--cream);border:1px solid rgba(239,231,210,0.3);padding:0.5rem 1.1rem;font-family:var(--display);letter-spacing:0.22em;text-transform:uppercase;font-size:0.7rem;cursor:pointer;transition:all 0.2s;}
+  .picker-bar button:hover{background:var(--burgundy);border-color:var(--burgundy);color:var(--cream);}
+</style>
+</head>
+<body>
+<main>
+
+<div class="page-header">
+  <div class="kicker">— Grand Cru · Product Card Concepts —</div>
+  <h1>Three Directions / Same Catalog</h1>
+  <p>Each section below shows the same 6 Grand Cru strains rendered in a 3-column grid (the way they'll appear on the PLP). Real images, real attributes, brand palette and typography. Pick the direction.</p>
+</div>
+
+<!-- ============================================================================ -->
+<!-- SECTION A — EDITORIAL WINE LABEL -->
+<!-- ============================================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div class="left">
+      <div class="section-tag">— Option A —</div>
+      <div class="section-name">Editorial · Wine Label</div>
+    </div>
+    <div class="right">
+      <div class="section-desc">Premium European seedbank feel. Wine-bottle-label aesthetic with vintage markings (N° 003, Vintage MMXXIV) and burgundy image stage. Typography-driven, zero icons. Reserved, serious, "we ship to Mary Jane Berlin" energy.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card-a">
+      <div class="img-wrap">
+        <span class="vintage">Vintage MMXXIV</span>
+        <span class="number">N° 001</span>
+        <img src="strain-images/berry-bliss-grand-cru-genetics.jpg" alt="Berry Bliss"/>
+      </div>
+      <div class="body">
+        <div class="kicker-a">Indica / Sativa 50%</div>
+        <div class="name-a">Berry Bliss</div>
+        <div class="specs-a">
+          <div class="spec"><strong>THC</strong>Alto · 15-22%</div>
+          <div class="spec"><strong>Floración</strong>8-10 sem</div>
+          <div class="spec"><strong>Cosecha</strong>Alta · 600g</div>
+          <div class="spec"><strong>Cultivo</strong>Int / Ext</div>
+        </div>
+        <div class="genetica-a">Shiskaberry × Rosetta Stone — herencia sativa, fresa y piña.</div>
+        <div class="footer-a"><div><div class="price-a">8€</div><div class="price-per">desde · 1 semilla</div></div><div class="cta-a">Ver →</div></div>
+      </div>
+    </article>
+
+    <article class="card-a">
+      <div class="img-wrap">
+        <span class="vintage">Vintage MMXXIV</span>
+        <span class="number">N° 002</span>
+        <img src="strain-images/banana-stones-feminizada.jpg" alt="Banana Stones"/>
+      </div>
+      <div class="body">
+        <div class="kicker-a">Indica / Sativa 50%</div>
+        <div class="name-a">Banana Stones</div>
+        <div class="specs-a">
+          <div class="spec"><strong>THC</strong>Alto · 15-22%</div>
+          <div class="spec"><strong>Floración</strong>8-10 sem</div>
+          <div class="spec"><strong>Cosecha</strong>Alta</div>
+          <div class="spec"><strong>Cultivo</strong>Int / Ext</div>
+        </div>
+        <div class="genetica-a">Banana Shack × Sherbanger — perfil dulce, terpenos tropicales.</div>
+        <div class="footer-a"><div><div class="price-a">8€</div><div class="price-per">desde · 1 semilla</div></div><div class="cta-a">Ver →</div></div>
+      </div>
+    </article>
+
+    <article class="card-a">
+      <div class="img-wrap">
+        <span class="vintage">Vintage MMXXIV</span>
+        <span class="number">N° 003</span>
+        <img src="strain-images/cindy-rose-grand-cru-genetics.jpg" alt="Cindy Rose"/>
+      </div>
+      <div class="body">
+        <div class="kicker-a">Indica / Sativa 50%</div>
+        <div class="name-a">Cindy Rose</div>
+        <div class="specs-a">
+          <div class="spec"><strong>THC</strong>Alto</div>
+          <div class="spec"><strong>Floración</strong>8-10 sem</div>
+          <div class="spec"><strong>Cosecha</strong>Alta</div>
+          <div class="spec"><strong>Cultivo</strong>Int / Ext</div>
+        </div>
+        <div class="genetica-a">Haze × Skunk — clásico de los 90 reinterpretado.</div>
+        <div class="footer-a"><div><div class="price-a">8€</div><div class="price-per">desde · 1 semilla</div></div><div class="cta-a">Ver →</div></div>
+      </div>
+    </article>
+
+    <article class="card-a">
+      <div class="img-wrap">
+        <span class="vintage">Vintage MMXXIV</span>
+        <span class="number">N° 004</span>
+        <img src="strain-images/kosher-kush1.jpg" alt="Kosher Kush S1"/>
+      </div>
+      <div class="body">
+        <div class="kicker-a">Indica +70%</div>
+        <div class="name-a">Kosher Kush S1</div>
+        <div class="specs-a">
+          <div class="spec"><strong>THC</strong>Muy Alto</div>
+          <div class="spec"><strong>Floración</strong>9-10 sem</div>
+          <div class="spec"><strong>Cosecha</strong>Media</div>
+          <div class="spec"><strong>Cultivo</strong>Interior</div>
+        </div>
+        <div class="genetica-a">Kosher Kush S1 — pura genética OG, resina densa.</div>
+        <div class="footer-a"><div><div class="price-a">8€</div><div class="price-per">desde · 1 semilla</div></div><div class="cta-a">Ver →</div></div>
+      </div>
+    </article>
+
+    <article class="card-a">
+      <div class="img-wrap">
+        <span class="vintage">Vintage MMXXIV</span>
+        <span class="number">N° 005</span>
+        <img src="strain-images/blanc-fume-grand-cru-genetics.jpg" alt="Blanc Fumé"/>
+      </div>
+      <div class="body">
+        <div class="kicker-a">Indica / Sativa 50%</div>
+        <div class="name-a">Blanc Fumé</div>
+        <div class="specs-a">
+          <div class="spec"><strong>THC</strong>Muy Alto</div>
+          <div class="spec"><strong>Floración</strong>9 sem</div>
+          <div class="spec"><strong>Cosecha</strong>Alta</div>
+          <div class="spec"><strong>Cultivo</strong>Int / Ext</div>
+        </div>
+        <div class="genetica-a">Glitter Bomb × Sherbanger — ahumado, gas y bourbon vainilla.</div>
+        <div class="footer-a"><div><div class="price-a">24€</div><div class="price-per">desde · 3 semillas</div></div><div class="cta-a">Ver →</div></div>
+      </div>
+    </article>
+
+    <article class="card-a">
+      <div class="img-wrap">
+        <span class="vintage">Vintage MMXXIV</span>
+        <span class="number">N° 006</span>
+        <img src="strain-images/crash-crime-feminizada-grand-cru-genetics_1_.jpg" alt="Crash Crimes"/>
+      </div>
+      <div class="body">
+        <div class="kicker-a">Sativa +70%</div>
+        <div class="name-a">Crash Crimes</div>
+        <div class="specs-a">
+          <div class="spec"><strong>THC</strong>Muy Alto</div>
+          <div class="spec"><strong>Floración</strong>Media</div>
+          <div class="spec"><strong>Cosecha</strong>Media</div>
+          <div class="spec"><strong>Cultivo</strong>Int / Ext</div>
+        </div>
+        <div class="genetica-a">Brunch Crasher × Chimera — energizante, ácido, fruta tropical.</div>
+        <div class="footer-a"><div><div class="price-a">24€</div><div class="price-per">desde · 3 semillas</div></div><div class="cta-a">Ver →</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================================ -->
+<!-- SECTION B — SPEC SHEET -->
+<!-- ============================================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div class="left">
+      <div class="section-tag">— Option B —</div>
+      <div class="section-name">Spec Sheet · Data Card</div>
+    </div>
+    <div class="right">
+      <div class="section-desc">Trading-card density. Every attribute visible with monospace data + pip indicators (●●●●○) + SVG icons. SKU strip on top, lime CTA. For the cannabis collector who wants to compare strains by numbers.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card-b">
+      <div class="header-strip"><span class="id">SKU · BB-0024</span><span class="type">FEM · FOTO</span></div>
+      <div class="img-wrap"><img src="strain-images/berry-bliss-grand-cru-genetics.jpg" alt="Berry Bliss"/></div>
+      <div class="name-block"><div class="name-b">Berry Bliss</div><div class="subname">Indica/Sativa 50 · Sativa-leaning</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg></div><div class="stat-label">THC</div><div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3 L17 17 L3 17 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">CBD</div><div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2 C7 8 4 11 4 14 A6 6 0 0 0 16 14 C16 11 13 8 10 2 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">Floración</div><div class="stat-value">8-10 sem</div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 14 L8 9 L11 12 L17 6 M17 6 L17 11 M17 6 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-label">Cosecha</div><div class="stat-value">450-600 g/m²</div></div>
+      </div>
+      <div class="footer-b"><div class="price-b">8€</div><button class="cta-b">+ Añadir →</button></div>
+    </article>
+
+    <article class="card-b">
+      <div class="header-strip"><span class="id">SKU · BS-0019</span><span class="type">FEM · FOTO</span></div>
+      <div class="img-wrap"><img src="strain-images/banana-stones-feminizada.jpg" alt="Banana Stones"/></div>
+      <div class="name-block"><div class="name-b">Banana Stones</div><div class="subname">Indica/Sativa 50 · Hybrid</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg></div><div class="stat-label">THC</div><div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3 L17 17 L3 17 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">CBD</div><div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2 C7 8 4 11 4 14 A6 6 0 0 0 16 14 C16 11 13 8 10 2 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">Floración</div><div class="stat-value">8-10 sem</div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 14 L8 9 L11 12 L17 6 M17 6 L17 11 M17 6 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-label">Cosecha</div><div class="stat-value">Alta</div></div>
+      </div>
+      <div class="footer-b"><div class="price-b">8€</div><button class="cta-b">+ Añadir →</button></div>
+    </article>
+
+    <article class="card-b">
+      <div class="header-strip"><span class="id">SKU · CR-0031</span><span class="type">FEM · FOTO</span></div>
+      <div class="img-wrap"><img src="strain-images/cindy-rose-grand-cru-genetics.jpg" alt="Cindy Rose"/></div>
+      <div class="name-block"><div class="name-b">Cindy Rose</div><div class="subname">Indica/Sativa 50 · Hybrid</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg></div><div class="stat-label">THC</div><div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3 L17 17 L3 17 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">CBD</div><div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2 C7 8 4 11 4 14 A6 6 0 0 0 16 14 C16 11 13 8 10 2 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">Floración</div><div class="stat-value">8-10 sem</div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 14 L8 9 L11 12 L17 6 M17 6 L17 11 M17 6 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-label">Cosecha</div><div class="stat-value">Alta</div></div>
+      </div>
+      <div class="footer-b"><div class="price-b">8€</div><button class="cta-b">+ Añadir →</button></div>
+    </article>
+
+    <article class="card-b">
+      <div class="header-strip"><span class="id">SKU · KK-0007</span><span class="type">FEM · FOTO</span></div>
+      <div class="img-wrap"><img src="strain-images/kosher-kush1.jpg" alt="Kosher Kush S1"/></div>
+      <div class="name-block"><div class="name-b">Kosher Kush S1</div><div class="subname">Indica +70 · Indica-leaning</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg></div><div class="stat-label">THC</div><div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3 L17 17 L3 17 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">CBD</div><div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2 C7 8 4 11 4 14 A6 6 0 0 0 16 14 C16 11 13 8 10 2 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">Floración</div><div class="stat-value">9-10 sem</div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 14 L8 9 L11 12 L17 6 M17 6 L17 11 M17 6 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-label">Cosecha</div><div class="stat-value">Media</div></div>
+      </div>
+      <div class="footer-b"><div class="price-b">8€</div><button class="cta-b">+ Añadir →</button></div>
+    </article>
+
+    <article class="card-b">
+      <div class="header-strip"><span class="id">SKU · BF-0042</span><span class="type">FEM · FOTO</span></div>
+      <div class="img-wrap"><img src="strain-images/blanc-fume-grand-cru-genetics.jpg" alt="Blanc Fumé"/></div>
+      <div class="name-block"><div class="name-b">Blanc Fumé</div><div class="subname">Indica/Sativa 50 · Hybrid</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg></div><div class="stat-label">THC</div><div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3 L17 17 L3 17 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">CBD</div><div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2 C7 8 4 11 4 14 A6 6 0 0 0 16 14 C16 11 13 8 10 2 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">Floración</div><div class="stat-value">9 sem</div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 14 L8 9 L11 12 L17 6 M17 6 L17 11 M17 6 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-label">Cosecha</div><div class="stat-value">Alta</div></div>
+      </div>
+      <div class="footer-b"><div class="price-b">24€</div><button class="cta-b">+ Añadir →</button></div>
+    </article>
+
+    <article class="card-b">
+      <div class="header-strip"><span class="id">SKU · CC-0067</span><span class="type">FEM · FOTO</span></div>
+      <div class="img-wrap"><img src="strain-images/crash-crime-feminizada-grand-cru-genetics_1_.jpg" alt="Crash Crimes"/></div>
+      <div class="name-block"><div class="name-b">Crash Crimes</div><div class="subname">Sativa +70 · Sativa-dom</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg></div><div class="stat-label">THC</div><div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3 L17 17 L3 17 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">CBD</div><div class="pips"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2 C7 8 4 11 4 14 A6 6 0 0 0 16 14 C16 11 13 8 10 2 Z" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="stat-label">Floración</div><div class="stat-value">Media</div></div>
+        <div class="stat"><div class="stat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M3 14 L8 9 L11 12 L17 6 M17 6 L17 11 M17 6 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="stat-label">Cosecha</div><div class="stat-value">Media</div></div>
+      </div>
+      <div class="footer-b"><div class="price-b">24€</div><button class="cta-b">+ Añadir →</button></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================================ -->
+<!-- SECTION C — DROP / STREETWEAR -->
+<!-- ============================================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div class="left">
+      <div class="section-tag">— Option C —</div>
+      <div class="section-name">Drop · Streetwear</div>
+    </div>
+    <div class="right">
+      <div class="section-desc">Hypebeast / luxury drop energy. Image fills 80% of card, dark gradient overlay, big Anton strain name on photo. New Drop ribbon, glass-morphism chips. Aimé Leon Dore × Backpack Boyz × Off-White. For social-media native, drop-cycle marketing.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card-c">
+      <div class="img-wrap"><img src="strain-images/berry-bliss-grand-cru-genetics.jpg" alt="Berry Bliss"/></div>
+      <div class="drop-stripe">New Drop · 2024</div>
+      <div class="meta-top"><span class="meta-chip">FEM</span><span class="meta-chip">Sativa-lean</span></div>
+      <div class="content">
+        <div class="number-c">— N° 001 — Línea Feminizadas</div>
+        <h3 class="name-c">Berry<br/>Bliss.</h3>
+        <div class="stats-row"><span class="stat-chip">THC <strong>Alto</strong></span><span class="stat-chip">8-10 <strong>sem</strong></span><span class="stat-chip">Fresa · Piña</span></div>
+        <div class="footer-c"><div class="price-c">Desde 8€</div><div class="cta-c">Drop →</div></div>
+      </div>
+    </article>
+
+    <article class="card-c">
+      <div class="img-wrap"><img src="strain-images/banana-stones-feminizada.jpg" alt="Banana Stones"/></div>
+      <div class="drop-stripe">New Drop · 2024</div>
+      <div class="meta-top"><span class="meta-chip">FEM</span><span class="meta-chip">Hybrid</span></div>
+      <div class="content">
+        <div class="number-c">— N° 002 — Línea Feminizadas</div>
+        <h3 class="name-c">Banana<br/>Stones.</h3>
+        <div class="stats-row"><span class="stat-chip">THC <strong>Alto</strong></span><span class="stat-chip">8-10 <strong>sem</strong></span><span class="stat-chip">Banana · Kush</span></div>
+        <div class="footer-c"><div class="price-c">Desde 8€</div><div class="cta-c">Drop →</div></div>
+      </div>
+    </article>
+
+    <article class="card-c">
+      <div class="img-wrap"><img src="strain-images/cindy-rose-grand-cru-genetics.jpg" alt="Cindy Rose"/></div>
+      <div class="meta-top"><span class="meta-chip">FEM</span><span class="meta-chip">Hybrid</span></div>
+      <div class="content">
+        <div class="number-c">— N° 003 — Línea Feminizadas</div>
+        <h3 class="name-c">Cindy<br/>Rose.</h3>
+        <div class="stats-row"><span class="stat-chip">THC <strong>Alto</strong></span><span class="stat-chip">8-10 <strong>sem</strong></span><span class="stat-chip">Haze · Skunk</span></div>
+        <div class="footer-c"><div class="price-c">Desde 8€</div><div class="cta-c">Drop →</div></div>
+      </div>
+    </article>
+
+    <article class="card-c">
+      <div class="img-wrap"><img src="strain-images/kosher-kush1.jpg" alt="Kosher Kush S1"/></div>
+      <div class="drop-stripe">House Line · 2024</div>
+      <div class="meta-top"><span class="meta-chip">FEM</span><span class="meta-chip">Indica-dom</span></div>
+      <div class="content">
+        <div class="number-c">— N° 004 — Línea Feminizadas</div>
+        <h3 class="name-c">Kosher<br/>Kush S1.</h3>
+        <div class="stats-row"><span class="stat-chip">THC <strong>Muy Alto</strong></span><span class="stat-chip">9-10 <strong>sem</strong></span><span class="stat-chip">OG · Kush</span></div>
+        <div class="footer-c"><div class="price-c">Desde 8€</div><div class="cta-c">Drop →</div></div>
+      </div>
+    </article>
+
+    <article class="card-c">
+      <div class="img-wrap"><img src="strain-images/blanc-fume-grand-cru-genetics.jpg" alt="Blanc Fumé"/></div>
+      <div class="drop-stripe">New Drop · 2024</div>
+      <div class="meta-top"><span class="meta-chip">FEM</span><span class="meta-chip">Hybrid</span></div>
+      <div class="content">
+        <div class="number-c">— N° 005 — Línea Feminizadas</div>
+        <h3 class="name-c">Blanc<br/>Fumé.</h3>
+        <div class="stats-row"><span class="stat-chip">THC <strong>Muy Alto</strong></span><span class="stat-chip">9 <strong>sem</strong></span><span class="stat-chip">Gas · Vainilla</span></div>
+        <div class="footer-c"><div class="price-c">Desde 24€</div><div class="cta-c">Drop →</div></div>
+      </div>
+    </article>
+
+    <article class="card-c">
+      <div class="img-wrap"><img src="strain-images/crash-crime-feminizada-grand-cru-genetics_1_.jpg" alt="Crash Crimes"/></div>
+      <div class="meta-top"><span class="meta-chip">FEM</span><span class="meta-chip">Sativa+70</span></div>
+      <div class="content">
+        <div class="number-c">— N° 006 — Línea Feminizadas</div>
+        <h3 class="name-c">Crash<br/>Crimes.</h3>
+        <div class="stats-row"><span class="stat-chip">THC <strong>Muy Alto</strong></span><span class="stat-chip">Media</span><span class="stat-chip">Tropical · Ácido</span></div>
+        <div class="footer-c"><div class="price-c">Desde 24€</div><div class="cta-c">Drop →</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<div class="picker-bar">
+  <span class="label">Pick →</span>
+  <button onclick="alert('Pick: Option A — Editorial Wine Label')">A · Editorial</button>
+  <button onclick="alert('Pick: Option B — Spec Sheet Data Card')">B · Spec Sheet</button>
+  <button onclick="alert('Pick: Option C — Drop Streetwear')">C · Drop</button>
+</div>
+
+</body>
+</html>
